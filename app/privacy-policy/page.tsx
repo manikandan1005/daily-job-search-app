@@ -1,23 +1,16 @@
 import { sections, summaryChips } from './privacy-data'
 import AccordionItem from './components/AccordionItem'
+import BannerSection from '@/components/ui/BannerSection'
 
 export default function PrivacyPolicyPage() {
+  const item={title:"Legal", sub:"Privacy Policy",bg:"from-slate-800 via-indigo-900 to-indigo-800",
+  description:" Your privacy is important to us. This policy explains how we collect, use, and protect your information."
+}
   return (
     <main className="min-h-screen bg-gray-50 text-gray-900">
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-800 via-indigo-900 to-indigo-800 text-white px-6 py-24 text-center">
-        <div className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
-        <div className="relative max-w-2xl mx-auto">
-          <span className="inline-block bg-white/15 text-white/90 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-5">Legal</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">Privacy Policy</h1>
-          <p className="text-white/70 text-sm">Last Updated: <span className="text-white font-semibold">April 30, 2026</span></p>
-          <p className="text-white/60 text-sm mt-4 max-w-lg mx-auto leading-relaxed">
-            Your privacy is important to us. This policy explains how we collect, use, and protect your information.
-          </p>
-        </div>
-      </section>
+      <BannerSection prop={item}/>
 
       {/* Chips */}
       <section className="bg-white border-b border-gray-100 px-6 py-5">

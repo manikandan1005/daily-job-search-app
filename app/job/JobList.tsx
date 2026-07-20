@@ -10,33 +10,35 @@ export default function JobList() {
   const type = searchParams.get("type")  // "fresher" | "internship" | "experience" | null
   const search = searchParams.get("search")?.toLowerCase()
 
-const filteredData = dataFromApi?.filter((job: any) => {
-  const matchesType = type
-    ? job.categories?.some((c: string) =>
+  const filteredData = dataFromApi?.filter((job: any) => {
+    const matchesType = type
+      ? job.categories?.some((c: string) =>
         c.toLowerCase().includes(type.toLowerCase())
       )
-    : true
+      : true
 
-  const matchesSearch = search
-    ? job.location?.some((loc: string) =>
+    const matchesSearch = search
+      ? job.title?.toLowerCase().includes(search) ||
+      job.location?.some((loc: string) =>
         loc.toLowerCase().includes(search)
       ) ||
       job.categories?.some((c: string) =>
         c.toLowerCase().includes(search)
       )
-    : true
+      : true
 
-  return matchesType && matchesSearch})
+    return matchesType && matchesSearch
+  })
 
   return (
-    <div className='flex flex-col gap-2 p-3 w-full'>
+    <div className='flex flex-col gap-2 min-h-120 p-3 w-full'>
       {loading
         ? Array.from({ length: 5 }).map((_, i) => (
-            <JobCart key={i} prop={null} />
-          ))
+          <JobCart key={i} prop={null} />
+        ))
         : filteredData?.map((item: any) => (
-            <JobCart key={item.id} prop={item} />
-          ))
+          <JobCart key={item.id} prop={item} />
+        ))
       }
     </div>
   )

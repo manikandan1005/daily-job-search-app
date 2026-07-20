@@ -1,3 +1,5 @@
+import { TagListType } from "@/components/ui/Tags"
+
 export interface TermSection {
   number: string
   title: string
@@ -60,7 +62,12 @@ export const termsSections: TermSection[] = [
   },
 ]
 
-export const termsChips: string[] = [
+export const tagList:TagListType = {tag:[
   "📋 Informational only", "🚫 No hiring guarantee",
   "🔐 Your data, your responsibility", "⚖️ Governed by law", "📧 Contact available",
-]
+],
+style:"bg-orange-50 border border-orange-100 text-orange-700"}
+
+export  const pageData={title:"Legal", sub:"Terms & Conditions",bg:"from-orange-600 via-rose-600 to-pink-600",
+  description:"By accessing and using Daily Job Search, you agree to comply with and be bound by the following terms."}
+  

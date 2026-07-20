@@ -1,9 +1,11 @@
 "use client"
+import BannerSection from '@/components/ui/BannerSection'
+import { describe } from 'node:test'
 import React from 'react'
 
 const stats = [
-  { value: "500+", label: "Daily Job Listings" },
-  { value: "10K+", label: "Job Seekers Helped" },
+  { value: "50+", label: "Daily Job Listings" },
+  { value: "1K+", label: "Job Seekers Helped" },
   { value: "100%", label: "Free to Use" },
 ]
 
@@ -30,6 +32,10 @@ const offerings = [
   },
 ]
 
+const item={title:"About Us", sub:" Welcome to #DailyJobs",bg:"from-violet-600 via-indigo-600 to-blue-500",
+  description:" A platform designed to help job seekers find the latest opportunities quickly and easily — built for freshers, students, and entry-level candidates across India."
+}
+
 const audiences = [
   { icon: "🧑‍🎓", label: "Fresh Graduates" },
   { icon: "📚", label: "Students seeking Internships" },
@@ -41,25 +47,7 @@ export default function AboutPage() {
     <main className="min-h-screen bg-white text-gray-900 font-sans">
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-500 text-white px-6 py-24 text-center">
-        <div className="absolute inset-0 opacity-10"
-          style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
-        <div className="relative max-w-3xl mx-auto">
-          <span className="inline-block bg-white/20 text-white text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6">
-            About Us
-          </span>
-          <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mb-6">
-            Welcome to{" "}
-            <span className="underline decoration-yellow-300 decoration-4 underline-offset-4">
-              #DailyJobs
-            </span>
-          </h1>
-          <p className="text-lg md:text-xl text-white/85 leading-relaxed max-w-2xl mx-auto">
-            A platform designed to help job seekers find the latest opportunities quickly and easily —
-            built for freshers, students, and entry-level candidates across India.
-          </p>
-        </div>
-      </section>
+     <BannerSection prop={item}/>
 
       {/* Stats */}
       <section className="bg-indigo-50 border-y border-indigo-100 py-10 px-6">
