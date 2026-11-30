@@ -1,68 +1,113 @@
 @import "tailwindcss";
+@import "../styles/variables.css";
 
-:root {
-  --primary: #3b82f6;
-  --secondary: #6366f1;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --error: #ef4444;
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --border: #e2e8f0;
-  --hover: #f1f5f9;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
+@theme inline {
+  /* Brand */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-on-primary: var(--color-on-primary);
+  --color-secondary: var(--color-secondary);
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-}
+  /* Surfaces */
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border: var(--color-border);
 
-.dark {
-  --primary: #60a5fa;
-  --secondary: #818cf8;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --error: #f87171;
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --border: #334155;
-  --hover: #1b2430;
-}
+  /* Text */
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
 
-@theme {
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-success: var(--success);
-  --color-warning: var(--warning);
-  --color-error: var(--error);
-  --color-bg-app: var(--bg);
-  --color-surface: var(--surface);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-border-theme: var(--border);
-  --color-hover-theme: var(--hover);
+  /* Status */
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
 
-  --radius-theme-sm: var(--radius-sm);
-  --radius-theme-md: var(--radius-md);
-  --radius-theme-lg: var(--radius-lg);
-  --radius-theme-xl: var(--radius-xl);
+  /* Focus */
+  --color-ring: var(--color-ring);
 
+  /* Fonts */
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-code);
+
+  /* Border Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  /* Elevation */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Legacy aliases for existing components */
+  --color-error: var(--color-danger);
+  --color-bg-app: var(--color-bg);
+  --color-text-primary: var(--color-text);
+  --color-border-theme: var(--color-border);
+  --color-hover-theme: var(--color-hover);
   --shadow-theme-sm: var(--shadow-sm);
   --shadow-theme-md: var(--shadow-md);
   --shadow-theme-lg: var(--shadow-lg);
 }
 
-/* Custom Base resets for theme consistency */
+/* Base typography & theme defaults */
 body {
-  background-color: var(--bg);
-  color: var(--text-primary);
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+code, pre, kbd {
+  font-family: var(--font-code);
+}
+
+/* Shared utilities */
+.glass-panel {
+  background-color: var(--color-glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.gradient-text-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
 }
