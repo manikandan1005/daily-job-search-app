@@ -10,7 +10,7 @@ interface TypographyProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
 }
 
-const defaultComponentMap: Record<TypographyVariant, string> = {
+const defaultComponentMap: Record<TypographyVariant, NonNullable<TypographyProps['component']>> = {
   'page-title': 'h1',
   'section-title': 'h2',
   'card-title': 'h3',
@@ -27,7 +27,7 @@ export const Typography: React.FC<TypographyProps> = ({
   children,
   ...props
 }) => {
-  const Component = (component || defaultComponentMap[variant] || 'p') as any;
+  const Component = component ?? defaultComponentMap[variant];
   const variantClass = typography.sizes[variant] || '';
 
   return (

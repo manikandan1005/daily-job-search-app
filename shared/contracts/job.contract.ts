@@ -37,6 +37,10 @@ export const jobDetailSchema = z
     deadline: z.iso.date().or(z.literal("")).optional(),
     verifiedAt: z.iso.datetime().optional(),
     instructions: z.string().trim().max(2000).optional(),
+    article: z.string().trim().max(30000).optional(),
+    roleDetails: z.string().trim().max(4000).optional(),
+    selectionProcess: z.string().trim().max(3000).optional(),
+    compensationNotes: z.string().trim().max(1500).optional(),
     title: z.string().trim().min(2).max(200),
     banner: external
       .or(z.string().regex(/^\/api\/v1\/banners\/[a-f0-9]{64}$/))

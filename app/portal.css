@@ -1,3 +1,148 @@
+.job-guide :is(h2,section), #application {
+  scroll-margin-top: 7rem;
+}
+.job-guide section h2 { margin-bottom: .75rem; }
+.job-guide details { border-top: 1px solid var(--color-border); padding-top: 1rem; }
+.job-guide details p { margin-top: .6rem; }
+.job-guide nav { padding: .8rem 0; border-block: 1px solid var(--color-border); }
+.job-guide nav a { padding: .3rem .4rem; }
+.job-guide .adsbygoogle[data-ad-status="unfilled"],
+.job-guide aside:has([data-ad-status="unfilled"]) { display: none; }
+.job-guide p { max-width: 75ch; }
+.site-header {
+  background: var(--color-surface-raised);
+  border-bottom: 1px solid var(--color-border);
+}
+.site-nav,
+.brand,
+.explore,
+#nav-toggle {
+  display: flex;
+  align-items: center;
+}
+.site-nav {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 12px;
+}
+.brand {
+  gap: 7px;
+  font-size: clamp(18px, 5vw, 24px);
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  margin-right: auto;
+}
+.brand svg {
+  color: #192017;
+  width: 28px;
+}
+.brand span span {
+  color: var(--color-primary);
+}
+
+.explore {
+  background: var(--amber);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  gap: 10px;
+  padding: 0 12px;
+  min-height: 42px;
+  border-radius: 10px;
+}
+.explore:hover,
+.portal .cta:hover {
+  background: #a74400;
+}
+.explore span {
+  display: none;
+}
+#nav-toggle {
+  cursor: pointer;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+#site-links {
+  display: none;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+}
+#site-links[data-open="true"] {
+  display: grid;
+}
+#site-links a {
+  padding: 12px 8px;
+}
+#site-links a:hover,
+#site-links [aria-current] {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-color: var(--sage);
+  text-decoration-thickness: 2px;
+}
+@media (min-width: 640px) {
+  .site-nav {
+    gap: 16px;
+    padding-block: 16px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand svg {
+    width: 34px;
+  }
+  .explore {
+    font-size: 15px;
+    padding: 0 18px;
+    min-height: 46px;
+  }
+  .explore span {
+    display: inline;
+    font-size: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  #nav-toggle {
+    display: none;
+  }
+  .site-nav {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+  .brand {
+    margin-right: 0;
+  }
+  .explore {
+    order: 3;
+  }
+  #site-links,
+  #site-links[data-open="true"] {
+    display: flex;
+    width: auto;
+    gap: clamp(10px, 1.4vw, 24px);
+  }
+}
+@media (min-width: 1440px) {
+  .site-nav {
+    padding-block: 18px;
+  }
+  #site-links {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1920px) {
+  .brand {
+    font-size: 26px;
+  }
+  .site-nav {
+    padding-block: 20px;
+  }
+}
 .portal {
   --gap: 14px;
   --pad: 18px;
@@ -27,9 +172,8 @@
   min-width: 0;
 }
 .portal .hero {
-  background:
-    radial-gradient(circle at 92% -40%, #3a62ce, transparent 52%), #112751;
-  color: white;
+  background: linear-gradient(115deg, var(--sage) 40%, #c5d2b9);
+  color: #192017;
   padding: calc(var(--pad) * 1.25);
 }
 .portal h1 {
@@ -50,8 +194,11 @@
   color: var(--color-text-secondary);
   line-height: 1.75;
 }
+.portal .hero p,
 .portal .hero small {
-  color: #c4dbff;
+  color: #24331c;
+}
+.portal .hero small {
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -69,11 +216,11 @@
 .portal .cards article > .row:last-child {
   margin-top: auto;
 }
-.portal input:not([type="checkbox"]),
+.portal input:not([type="checkbox"]):not(.sr-only),
 .portal textarea {
   width: 100%;
   padding: 11px 14px;
-  background: var(--color-bg);
+  background: var(--color-surface-raised);
   border: 1px solid var(--color-border);
   border-radius: 10px;
   color: var(--color-text);
@@ -108,13 +255,18 @@
   opacity: 0.5;
 }
 .portal .cta {
-  background: var(--color-primary);
+  background: var(--amber);
   color: white;
   border-color: transparent;
   padding: 11px 16px;
 }
-.portal .cta:hover {
-  background: var(--color-primary-hover);
+.portal .hero input:not([type="checkbox"]) {
+  background: #fff;
+  color: #192017;
+  border-color: var(--concrete);
+}
+.portal .hero input::placeholder {
+  color: #60665d;
 }
 .portal .stamp {
   color: var(--color-primary);

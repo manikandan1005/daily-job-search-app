@@ -1,4 +1,12 @@
 import { apiFetch } from "@/lib/fetcher";
+import type { ArticleDraft } from "@/shared/contracts/article";
+
+export async function generateArticle(source: string) {
+  return (await apiFetch<ArticleDraft>("/admin", {
+    method: "POST",
+    body: JSON.stringify({op: "article", source}),
+  })).data;
+}
 import type { JobDetailDto } from "@/features/jobs/types";
 export type Entry = JobDetailDto & { status: string };
 export type Dashboard = {

@@ -24,7 +24,7 @@ export const Badge: React.FC<BadgeProps> = ({
     success: 'bg-success/10 text-success border border-success/20',
     warning: 'bg-warning/10 text-warning border border-warning/20',
     danger: 'bg-error/10 text-error border border-error/20',
-    info: 'bg-blue-500/10 text-blue-500 border border-blue-500/20',
+    info: 'bg-primary-soft text-info border border-secondary',
     neutral: 'bg-hover-theme text-text-secondary border border-border-theme',
   };
 

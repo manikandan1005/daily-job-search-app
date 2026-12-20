@@ -10,6 +10,7 @@ import { ApiClientError } from "@/lib/fetcher";
 import JobDescription from "../job-description/JobDescription";
 import BannerEditor from "./BannerEditor";
 import JsonImport from "./JsonImport";
+import ArticleEditor from "./ArticleEditor";
 import type { JobDetail } from "@/features/jobs/types";
 const overview = [
   "Company",
@@ -153,6 +154,10 @@ export default function Admin() {
               sourceUrl: get("sourceUrl"),
               deadline: get("deadline"),
               instructions: get("instructions"),
+              article: get("article"),
+              roleDetails: get("roleDetails"),
+              selectionProcess: get("selectionProcess"),
+              compensationNotes: get("compensationNotes"),
               categories: get("categories")
                 .split(",")
                 .map((label) => ({ label: label.trim() }))
@@ -224,6 +229,7 @@ export default function Admin() {
                 minLength={10}
               />
             </label>
+            <ArticleEditor initial={d?.article ?? ""} />
             <div className="fields">
               {fields.map((label) => (
                 <label key={label}>
@@ -325,6 +331,18 @@ export default function Admin() {
                   .map((x) => x.key + ": " + x.value)
                   .join("\n")}
               />
+            </label>
+            <label>
+              About the role
+              <textarea name="roleDetails" maxLength={4000} defaultValue={d?.roleDetails} placeholder="What will the candidate work on? Describe the team and typical tasks." />
+            </label>
+            <label>
+              Selection process
+              <textarea name="selectionProcess" maxLength={3000} defaultValue={d?.selectionProcess} placeholder="Include only confirmed assessments, interview stages and dates." />
+            </label>
+            <label>
+              Salary or stipend details
+              <textarea name="compensationNotes" maxLength={1500} defaultValue={d?.compensationNotes} placeholder="Include the currency, pay period and any conditions disclosed by the employer." />
             </label>
             <label>
               Application instructions

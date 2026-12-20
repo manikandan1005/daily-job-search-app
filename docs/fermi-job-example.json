@@ -1,0 +1,122 @@
+{
+  "title": "Product QA Intern",
+  "description": "Fermi AI is hiring a Product QA Intern in Bangalore for students passionate about STEM, AI, and EdTech. This internship focuses on testing AI-powered tutoring products, identifying bugs, and ensuring high-quality user experiences. It is an ideal opportunity for early-career students to gain hands-on exposure to product testing and quality assurance.\n\nDailyJobs career guide · Practice example\n\nA student enters 0.5 as the answer to a fractions question. The platform expects 1/2 and marks the response wrong. The page loaded, the button worked and the score changed. What would you put in the bug report?\n\nThat small example captures the appeal of testing a learning product. You get to use your subject knowledge alongside browser tools and careful observation. At Fermi AI, the features named in this opening include Homework Assist and Personalized Practice. Think about what a student learns from the feedback in each of those settings.",
+  "author": "Fermi AI Careers",
+  "banner": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900&q=80",
+  "applyLink": "https://jobs.ashbyhq.com/Fermi%20AI/05d389f1-e57d-4383-92a3-8d452a378815",
+  "categories": [
+    {
+      "label": "INTERNSHIP",
+      "className": "bg-blue-100 text-blue-900"
+    },
+    {
+      "label": "QA",
+      "className": "bg-purple-100 text-purple-900"
+    },
+    {
+      "label": "EDTECH",
+      "className": "bg-amber-100 text-amber-900"
+    }
+  ],
+  "overview": [
+    {
+      "label": "Company",
+      "value": "Fermi AI"
+    },
+    {
+      "label": "Role",
+      "value": "Product QA Intern"
+    },
+    {
+      "label": "Experience",
+      "value": "Students (1st–4th Year)"
+    },
+    {
+      "label": "Location",
+      "value": "Bangalore, India"
+    },
+    {
+      "label": "Job Type",
+      "value": "Internship (2 Months)"
+    },
+    {
+      "label": "Work Mode",
+      "value": "Onsite (Flexible Remote/Hybrid options)"
+    },
+    {
+      "label": "Job ID",
+      "value": "Not specified"
+    },
+    {
+      "label": "Salary",
+      "value": "Competitive stipend"
+    }
+  ],
+  "responsibilities": [
+    "Execute test cases for platform features like Homework Assist and Personalized Practice",
+    "Verify AI tutor responses for errors and edge cases",
+    "Test handwriting and stylus input on tablet devices",
+    "Validate user workflows for intuitive experience",
+    "Log bugs with clear reproduction steps and documentation",
+    "Perform cross-browser and cross-device testing",
+    "Maintain QA documentation and test libraries",
+    "Reproduce and triage bugs from internal teams and user feedback",
+    "Collaborate with QA team and contribute to product quality"
+  ],
+  "technicalSkills": [
+    "Manual testing",
+    "Basic QA methodologies",
+    "Web browser developer tools",
+    "Cross-browser testing",
+    "Understanding of AI/EdTech systems",
+    "Automation tools (Playwright, Cypress - training provided)"
+  ],
+  "professionalSkills": [
+    "Attention to detail",
+    "Analytical thinking",
+    "Communication skills",
+    "Curiosity and learning mindset",
+    "Team collaboration",
+    "Problem-solving ability"
+  ],
+  "eligibility": [
+    {
+      "key": "Education",
+      "value": "Undergraduate students (Engineering/STEM fields)"
+    },
+    {
+      "key": "Experience",
+      "value": "Basic project or internship exposure (preferred)"
+    }
+  ],
+  "benefits": [
+    "Structured mentorship with senior QA engineers",
+    "Hands-on experience with real-world products",
+    "Automation testing training",
+    "Flexible work options",
+    "Learning budget for certifications and courses",
+    "Opportunity to work in AI and EdTech domain"
+  ],
+  "careerGrowth": [
+    "QA Engineer",
+    "Product Analyst",
+    "Automation Test Engineer",
+    "Product Manager"
+  ],
+  "preparationTips": [
+    "Strengthen STEM fundamentals (Physics, Math, Chemistry)",
+    "Learn basics of software testing",
+    "Practice identifying bugs in applications",
+    "Explore browser developer tools",
+    "Improve documentation and communication skills"
+  ],
+  "aboutCompany": "Fermi AI is an AI-powered EdTech company focused on helping students deeply understand STEM subjects by analyzing their reasoning and providing personalized learning support.",
+  "tags": [
+    "Fermi AI Jobs",
+    "QA Internship",
+    "Product Intern",
+    "Bangalore Internships",
+    "EdTech Jobs"
+  ],
+  "article": "## What makes a useful answer?\n\nA homework hint can be mathematically correct and still give away the entire solution. A practice exercise can display the right explanation while recording a wrong score. Separate those outcomes when you evaluate the experience. Start with the learning goal, then follow the result through the rest of the product.\n\n### Try a short maths exercise\n\nWrite a question asking for half of one whole. Decide whether it tests numerical equivalence or the ability to write a fraction in simplest form. In the first case, 0.5 should count. In the second, a useful response might acknowledge the value and ask for a different format.\n\n- Submit 1/2, 2/4 and 0.5 separately. Save the exact wording of each response.\n- Try 1/3 and check whether the hint helps you see why the answer differs.\n- Refresh the session and compare the score with the feedback you saw.\n\n## How to investigate inconsistent feedback\n\nWhen a generated hint changes between attempts, compare the reasoning. Two explanations can use different words and reach the same sound conclusion. Look for a specific issue such as a changed denominator, a missing unit or a step that contradicts the question.\n\nKeep the input fixed for a few attempts and record how often the issue appears. Then change just one thing, such as the spacing around the fraction bar. A small comparison like this gives a developer somewhere to start.\n\n### Write a report a teammate can reproduce\n\nUse a title such as **Equivalent decimal rejected on a numerical practice question**. Include the exercise prompt, expected scoring rule, observed score and browser version. If the scoring rule is unclear, flag that as a question for the product team. Use fictional student data in any screenshots.\n\n## Turning coursework into a QA portfolio\n\nPick one topic you know well and prepare a one-page test report using a demo or a project you own. Include a case that passed, a case that failed and one where you needed clarification. Explain which issue you would fix first and how it might affect the next lesson.\n\nBefore committing to a two-month internship, map your exam dates against the proposed start date. Ask how often you would need to be in Bangalore and how interns share observations with engineers and educators."
+}

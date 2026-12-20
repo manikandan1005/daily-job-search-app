@@ -1,9 +1,15 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { ConfigProvider } from 'antd';
-import { getAntdThemeConfig } from './index';
-import { ThemeMode } from '@/types';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
+import { ConfigProvider } from "antd";
+import { getAntdThemeConfig } from "./index";
+import type { ThemeMode } from "@/types";
 
 interface ThemeContextType {
   theme: ThemeMode;
@@ -11,54 +17,57 @@ interface ThemeContextType {
   isDark: boolean;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+const ThemeContext = createContext<ThemeContextType>({
+  theme: "light",
+  toggleTheme: () => {},
+  isDark: false,
+});
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [themeMode, setThemeMode] = useState<ThemeMode>('light');
-  const [mounted, setMounted] = useState(false);
+const THEME_STORAGE_KEY = "theme";
+const THEME_EVENT = "dailyjobs-theme-change";
 
-  // Initialize theme from localStorage on client load
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getThemeSnapshot(): ThemeMode {
+  return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): ThemeMode {
+  return "light";
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const themeMode = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as ThemeMode;
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
-    
-    setThemeMode(initialTheme);
-    setMounted(true);
+    const root = document.documentElement;
+    if (themeMode === "dark") {
+      root.classList.add("dark");
+      root.setAttribute("data-theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      root.setAttribute("data-theme", "light");
+    }
+  }, [themeMode]);
+
+  const toggleTheme = useCallback(() => {
+    const next: ThemeMode = getThemeSnapshot() === "dark" ? "light" : "dark";
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
-  // Update HTML class and localStorage whenever theme changes
-  useEffect(() => {
-    if (!mounted) return;
-    
-    const root = window.document.documentElement;
-    if (themeMode === 'dark') {
-      root.classList.add('dark');
-      root.setAttribute('data-theme', 'dark');
-      root.style.colorScheme = 'dark';
-    } else {
-      root.classList.remove('dark');
-      root.setAttribute('data-theme', 'light');
-      root.style.colorScheme = 'light';
-    }
-    
-    localStorage.setItem('theme', themeMode);
-  }, [themeMode, mounted]);
-
-  const toggleTheme = () => {
-    setThemeMode((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  const isDark = themeMode === 'dark';
-
-  // Prevent flash of unstyled content during hydration
-  if (!mounted) {
-    return (
-      <div style={{ visibility: 'hidden' }}>
-        {children}
-      </div>
-    );
-  }
+  const isDark = themeMode === "dark";
 
   return (
     <ThemeContext.Provider value={{ theme: themeMode, toggleTheme, isDark }}>
@@ -67,12 +76,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       </ConfigProvider>
     </ThemeContext.Provider>
   );
-};
+}
 
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
-};
+export function useTheme() {
+  return useContext(ThemeContext);
+}

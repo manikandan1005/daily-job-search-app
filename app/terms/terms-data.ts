@@ -66,8 +66,8 @@ export const tagList:TagListType = {tag:[
   "📋 Informational only", "🚫 No hiring guarantee",
   "🔐 Your data, your responsibility", "⚖️ Governed by law", "📧 Contact available",
 ],
-style:"bg-orange-50 border border-orange-100 text-orange-700"}
+style:"bg-primary-soft border border-border text-primary"}
 
-export  const pageData={title:"Legal", sub:"Terms & Conditions",bg:"from-orange-600 via-rose-600 to-pink-600",
+export  const pageData={title:"Legal", sub:"Terms & Conditions",
   description:"By accessing and using Daily Job Search, you agree to comply with and be bound by the following terms."}
   

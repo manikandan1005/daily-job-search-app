@@ -24,13 +24,14 @@ export class ApiClientError extends Error {
   }
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL ?? "/api/v1";
+// Jobs and staff sessions share the Next.js API on the current origin.
+const API_BASE = "/api/v1";
 
 export async function apiFetch<T>(
   path: string,
   init?: RequestInit,
 ): Promise<ApiResponseEnvelope<T> & { data: T }> {
-  const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+  const url = `${API_BASE}${path}`;
   const res = await fetch(url, {
     ...init,
     headers: {

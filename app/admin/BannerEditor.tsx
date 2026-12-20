@@ -36,12 +36,12 @@ function generate(form: HTMLFormElement, logo: ImageBitmap | null) {
   const company = field("fieldCompany") || "Company";
   const title = field("title") || "Job title";
   const bg = ctx.createLinearGradient(0, 0, 1100, 600);
-  bg.addColorStop(0, "#081c37");
-  bg.addColorStop(1, "#1746a3");
+  bg.addColorStop(0, "#9CAF88");
+  bg.addColorStop(1, "#e7eddf");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 1200, 600);
   ctx.lineWidth = 2;
-  ctx.strokeStyle = "#9feaff38";
+  ctx.strokeStyle = "#A7A7A780";
   for (let i = 0; i < 10; i++) {
     ctx.beginPath();
     ctx.arc(1180, 15, 105 + i * 26, 0, Math.PI * 2);
@@ -53,19 +53,19 @@ function generate(form: HTMLFormElement, logo: ImageBitmap | null) {
   ctx.fill();
   if (logo) fit(ctx, logo, 68, 58, 84, 84);
   else {
-    ctx.fillStyle = "#1445a2";
+    ctx.fillStyle = "#a74400";
     ctx.font = "bold 42px Arial";
     ctx.textAlign = "center";
     ctx.fillText(company.slice(0, 2).toUpperCase(), 110, 115, 90);
     ctx.textAlign = "left";
   }
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = "#192017";
   ctx.font = "bold 38px Arial";
   ctx.fillText(company, 188, 114, 690);
-  ctx.fillStyle = "#83f5d4";
+  ctx.fillStyle = "#823800";
   ctx.font = "bold 31px Arial";
   ctx.fillText("DailyJobs", 988, 112);
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = "#192017";
   let lines: string[] = [];
   for (let size = 72; size >= 40; size -= 4) {
     ctx.font = "bold " + size + "px Arial";
@@ -82,8 +82,9 @@ function generate(form: HTMLFormElement, logo: ImageBitmap | null) {
   lines.forEach((line, i) =>
     ctx.fillText(line, 60, 330 + (i - (lines.length - 1) / 2) * step, 1070),
   );
-  ctx.fillStyle = "#83f5d4";
-  ctx.fillRect(60, 470, 1080, 3);
+  ctx.fillStyle = "#CC5500";
+  ctx.fillRect(60, 470, 1080, 4);
+  ctx.fillStyle = "#192017";
   ctx.font = "bold 32px Arial";
   const batch = field("fieldBatch");
   const info = [field("fieldQualification"), batch && "Batch " + batch].filter(
@@ -165,7 +166,7 @@ export default function BannerEditor({
         automatic(true);
       } else {
         const ctx = canvas();
-        ctx.fillStyle = "#f1f5f9";
+        ctx.fillStyle = "#f4f6ef";
         ctx.fillRect(0, 0, 1200, 600);
         fit(ctx, img, 0, 0, 1200, 600);
         img.close();

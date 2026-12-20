@@ -1,5 +1,23 @@
 # Jobs & Health API (`/api/v1`)
 
+## Long-form articles
+
+Use the optional `article` string in job details or JSON import (30,000 characters maximum).
+Keep the short `description` for listing cards. Separate paragraphs with blank lines.
+Use `## Heading`, `### Subheading`, `**bold**`, lines beginning with `- `, and pipe tables.
+HTML is displayed as text. Use the dedicated application field for the external link.
+
+Staff can request a draft via same-origin POST `/api/v1/admin` with
+`{"op":"article","source":"..."}` (80–20,000 characters). The response contains
+`title`, `description` and `article`. This action does not save or publish a job.
+Check the draft against the employer's listing before saving.
+
+Set `OPENAI_API_KEY` in the server environment or ignored local environment file and restart.
+Never expose the key through a NEXT_PUBLIC variable. Optional `OPENAI_ARTICLE_MODEL`
+defaults to `gpt-4.1-mini` and must support structured Responses API output.
+Generating a draft sends the supplied text to OpenAI and may incur API charges.
+The shared limit is ten generation requests per UTC hour, including failed provider requests.
+
 ## Endpoints
 
 ### 1. Health Check

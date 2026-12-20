@@ -5,7 +5,7 @@ export const useFetch = (endpoint:string) => {
 
     const [data,setData]=useState([])
     const [loading,setLoading]=useState<boolean>(true)
-    const [err,setErr]=useState<any>()
+    const [err,setErr]=useState<unknown>()
     const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
     useEffect(()=>{
@@ -28,7 +28,7 @@ export const useFetch = (endpoint:string) => {
         }
 
         fetchData();
-    },[endpoint]);
+    },[endpoint, BASE_URL]);
 
     return({data,loading,err})
 }

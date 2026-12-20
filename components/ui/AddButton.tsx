@@ -33,9 +33,9 @@ export default function AddButton({
   }[size];
 
   const variantClasses = {
-    solid: `${bgColor || 'bg-orange-500'} text-white border-0 shadow-md`,
-    outline: `bg-transparent border-2 ${bgColor ? bgColor.replace('bg-', 'border-') : 'border-orange-500'} ${bgColor ? bgColor.replace('bg-', 'text-') : 'text-orange-500'}`,
-    glow: `${bgColor || 'bg-orange-500'} text-white border-0 shadow-lg`,
+    solid: `${bgColor || 'bg-primary'} text-white border-0 shadow-md`,
+    outline: `bg-transparent border-2 ${bgColor ? bgColor.replace('bg-', 'border-') : 'border-border'} ${bgColor ? bgColor.replace('bg-', 'text-') : 'text-primary'}`,
+    glow: `${bgColor || 'bg-primary'} text-white border-0 shadow-lg`,
   }[variant];
 
   const base = `

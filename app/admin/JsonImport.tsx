@@ -32,6 +32,10 @@ const sample = {
   tags: [],
   aboutCompany: "",
   instructions: "",
+  article: "## About the role\n\nDescribe the work here.\n\n## Preparation\n\n- Review the required skills",
+  roleDetails: "",
+  selectionProcess: "",
+  compensationNotes: "",
   author: "DailyJobs",
 };
 const aliases: Record<string, string> = {

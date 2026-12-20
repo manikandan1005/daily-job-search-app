@@ -1,10 +1,7 @@
-"se client"
-import React from 'react'
-interface test{item:string[],bg:string}
 export interface TagListType{tag:string[],style:string}
 
 
-export default function Tags({prop}:any) {
+export default function Tags({prop}: {prop: TagListType}) {
   return (
     
           <section className="bg-white border-b border-gray-100 px-6 py-5">

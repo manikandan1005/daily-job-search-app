@@ -1,7 +1,7 @@
-import { colors } from './colors';
-import { typography } from './typography';
-import { spacing, radii, shadows } from './spacing';
-import { theme } from 'antd';
+import { colors } from "./colors";
+import { typography } from "./typography";
+import { spacing, radii, shadows } from "./spacing";
+import { theme } from "antd";
 
 export const ThemeTokens = {
   colors,
@@ -11,10 +11,9 @@ export const ThemeTokens = {
   shadows,
 };
 
-// Generate Ant Design theme tokens dynamically for Light and Dark modes
-export const getAntdThemeConfig = (isDark: boolean) => {
+export const getAntdThemeConfig = (isDark = false) => {
   const activeColors = isDark ? colors.dark : colors.light;
-  
+
   return {
     algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
     token: {
@@ -37,7 +36,7 @@ export const getAntdThemeConfig = (isDark: boolean) => {
       Input: {
         colorBgContainer: activeColors.surface,
         colorBorder: activeColors.border,
-        colorTextPlaceholder: isDark ? '#64748b' : '#94a3b8',
+        colorTextPlaceholder: activeColors.textSecondary,
       },
       Button: {
         borderRadius: 6,

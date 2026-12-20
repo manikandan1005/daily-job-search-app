@@ -34,11 +34,17 @@ const jobDetailSubSchema = new Schema(
     deadline: String,
     verifiedAt: String,
     instructions: String,
+    article: { type: String, maxlength: 30000 },
+    roleDetails: String,
+    selectionProcess: String,
+    compensationNotes: String,
     title: { type: String, required: true, trim: true },
     banner: { type: String, default: "" },
     description: { type: String, required: true },
     author: { type: String, required: true, trim: true },
-    applyLink: { type: String, required: true, trim: true },
+    // Drafts may be written before the editor verifies an application URL.
+    // The publishing service requires a validated link before going live.
+    applyLink: { type: String, default: "", trim: true },
     categories: { type: [jobCategorySchema], default: [] },
     overview: { type: [jobOverviewSchema], default: [] },
     responsibilities: { type: [String], default: [] },
