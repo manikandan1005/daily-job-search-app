@@ -1,7 +1,10 @@
 import "server-only";
 import type { PaginationMeta } from "@/lib/api-response";
 import type { JobDoc } from "@/modules/job/job.model";
-import type { JobDetailDto, JobListItemDto } from "@/shared/contracts/job.contract";
+import type {
+  JobDetailDto,
+  JobListItemDto,
+} from "@/shared/contracts/job.contract";
 
 export const jobView = {
   toListItem(job: JobDoc): JobListItemDto {
@@ -13,6 +16,10 @@ export const jobView = {
 
     return {
       id: job.publicId,
+      company: data.overview.find((x) => x.label === "Company")?.value ?? "",
+      workMode: workModeValue,
+      batch: data.overview.find((x) => x.label === "Batch")?.value ?? "",
+      deadline: data.deadline,
       title: data.title,
       banner: data.banner ?? "",
       description: data.description,
@@ -20,7 +27,7 @@ export const jobView = {
       date: new Date(job.created_date).toISOString(),
       categories: data.categories?.map((item) => item.label) ?? [],
       location: [locationValue],
-      jobType: [workModeValue],
+      jobType: [data.overview.find((x) => x.label === "Job Type")?.value ?? ""],
     };
   },
 
@@ -42,4 +49,3 @@ export const jobView = {
     };
   },
 };
-

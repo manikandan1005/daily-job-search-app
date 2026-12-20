@@ -27,7 +27,7 @@ export default function RootLayout({
           <Suspense fallback={<div className="h-16 bg-surface border-b border-border" />}>
             <Navbar />
           </Suspense>
-          <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 flex flex-col">
+          <main className="portal flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             {children}
           </main>
           <Footer />

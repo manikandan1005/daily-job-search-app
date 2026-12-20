@@ -8,7 +8,7 @@
 ```json
 {
   "status": true,
-  "message": "Server start",
+  "message": "Ready",
   "data": { "healthy": true }
 }
 ```
@@ -20,6 +20,8 @@
   - `limit` (integer, default `20`, min `1`, max `100`)
   - `search` (optional string)
   - `type` (optional string)
+  - `company`, `location`, `qualification`, `mode` (optional text)
+  - `batch` (four digits), `exclude` (job UUID)
 - **Response (`200`):**
 ```json
 {
@@ -44,21 +46,15 @@
 }
 ```
 
-### 3. Create Job
-- **Method & URL:** `POST /api/v1/jobs`
-- **Body:** `JobDetail` JSON payload (validated by `createJobSchema`)
-- **Response (`201`):**
-```json
-{
-  "status": true,
-  "message": "Job created successfully",
-  "data": {
-    "id": "uuid",
-    "created_date": "2026-11-30T00:00:00.000Z",
-    "job_detail": { }
-  }
-}
-```
+### 3. Staff publishing
+
+Use /admin with a private ADMIN_KEY generated from 32 random bytes. Set a separate production secret and use HTTPS. Sessions expire after eight hours. Rotating the key invalidates sessions.
+
+GET /api/v1/admin?page=1 lists 30 staff records per page. Same-origin JSON POST /api/v1/admin accepts login, logout, catalog, save and hide operations. Public POST /api/v1/jobs is disabled.
+
+Published listings remain visible through the deadline in India. Records without a status are legacy public listings. Saving as draft unpublishes immediately. Company and category lists are reusable suggestions. Changing suggestions leaves existing articles intact.
+
+Optional WHATSAPP_CHANNEL_URL and TELEGRAM_CHANNEL_URL enable footer links. Use official whatsapp.com and t.me URLs.
 
 ### 4. Get Job Details
 - **Method & URL:** `GET /api/v1/jobs/[id]`

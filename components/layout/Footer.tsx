@@ -1,5 +1,9 @@
-"use client"
 import Link from 'next/link'
+
+const channels = [
+  {label:"WhatsApp", href: process.env.WHATSAPP_CHANNEL_URL, host:"whatsapp.com"},
+  {label:"Telegram", href: process.env.TELEGRAM_CHANNEL_URL, host:"t.me"},
+]
 
 const categories = [
   { label: 'Fresher Jobs', href: '/job?type=fresher' },
@@ -49,6 +53,11 @@ export default function Footer() {
         {/* Quick Links */}
         <div className="flex flex-col gap-3">
           <h3 className="text-white font-bold text-base tracking-wide">Quick Links</h3>
+          {channels.map(({label,href,host})=>{
+            const url=href && URL.parse(href)
+            return url && url.protocol==="https:" && (url.hostname===host || url.hostname.endsWith("."+host)) ?
+              <a key={label} href={url.href} rel="noopener noreferrer" target="_blank">Join {label} ↗</a> : null
+          })}
           <ul className="flex flex-col gap-2">
             {quickLinks.map((item) => (
               <li key={item.label}>

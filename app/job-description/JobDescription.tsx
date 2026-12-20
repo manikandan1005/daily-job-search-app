@@ -1,132 +1,212 @@
-"use client"
-import React from 'react';
-import { WhatsAppOutlined, ShareAltOutlined } from '@ant-design/icons';
-import { Flex } from 'antd';
-import FollowUs from '@/components/ui/FollowUs';
-import AddButton from '@/components/ui/AddButton';
-import BulletList from '@/components/ui/BulletList';
-import { OverviewCard } from '@/components/ui/OverviewCard';
-import { Section } from '@/components/ui/Section';
-
-function Divider() {
-  return <hr className="border-t border-gray-200 my-6" />;
-}
-
-export default function JobDescription({ job }: { job: any }) {
-  const j = job?.job_detail  // ← unwrap from API response
-
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({ title: j?.title, url: window.location.href });
-    } else {
-      navigator.clipboard.writeText(window.location.href);
-    }
-  };
-
-const handleWhatsApp = () => {
-  const message = `${j?.title} ${window.location.href}`;
-  window.open(`https://wa.me/?text=${encodeURIComponent(message)}`);
-};
-
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { JobDetailDto, JobListItemDto } from "@/features/jobs/types";
+import { jobService } from "@/services/job.service";
+export default function JobDescription({
+  job,
+  preview = false,
+}: {
+  job: JobDetailDto;
+  preview?: boolean;
+}) {
+  const d = job.job_detail;
+  const [related, set] = useState<JobListItemDto[]>([]);
+  const [shared, note] = useState("");
+  const category = d.categories[0]?.label;
+  useEffect(() => {
+    if (preview) return;
+    let active = true;
+    jobService
+      .getJobs({ type: category, exclude: job.id, limit: 4 })
+      .then((r) => {
+        if (active) set(r.items);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [category, job.id, preview]);
+  let target: URL | undefined;
+  try {
+    const u = new URL(d.applyLink);
+    if (u.protocol === "https:" && !u.username && !u.password) target = u;
+  } catch {}
+  const sections = [
+    ["Responsibilities", d.responsibilities],
+    ["Technical skills", d.technicalSkills],
+    ["Professional skills", d.professionalSkills],
+    ["Benefits", d.benefits],
+    ["Career growth", d.careerGrowth],
+    ["Interview preparation", d.preparationTips],
+  ] as const;
   return (
-    <Flex gap={"10"}>
-      <div className="w-full min-h-screen p-4 max-w-[900px] box-border">
-
-        <div className="flex flex-wrap gap-2 mb-5">
-          {j?.categories?.map((c: any) => (
-            <span key={c.label} className={`text-[11px] font-semibold px-3 py-1 rounded-full tracking-widest ${c.className}`}>
-              {c.label}
-            </span>
-          ))}
-        </div>
-
-        <h1 className="text-2xl lg:text-4xl font-bold text-gray-900 leading-snug mb-5">{j?.title}</h1>
-
-        <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
-          <div className="text-sm text-gray-500 leading-relaxed">
-            <div>By <span className="font-semibold text-gray-800">{j?.author}</span></div>
-            <div>{new Date(job?.created_date).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
-          </div>
-          <div className="flex gap-3">
-            <button onClick={handleWhatsApp} title="Share on WhatsApp"
-              className="w-11 h-11 rounded-full bg-[#25D366] flex items-center justify-center text-white text-lg border-0 cursor-pointer hover:opacity-85 active:scale-95 transition-all">
-              <WhatsAppOutlined />
-            </button>
-            <button onClick={handleShare} title="Share"
-              className="w-11 h-11 rounded-full bg-gray-900 flex items-center justify-center text-white text-lg border-0 cursor-pointer hover:opacity-85 active:scale-95 transition-all">
-              <ShareAltOutlined />
-            </button>
-          </div>
-        </div>
-
-        <img src={j?.banner} alt="Job Banner" className="w-full h-64 object-cover rounded-xl mb-5 block" />
-
-        <AddButton content="🔥 Hiring Now — Apply Today" bgColor="bg-orange-600" onClick={() => window.open(j?.applyLink)} />
-
-        <div className="text-sm text-gray-600 leading-relaxed mb-7 px-5 py-4 bg-gray-50 rounded-xl border-l-4 border-orange-500">
-          {j?.description}
-        </div>
-
-        <Section title="Job Overview"><OverviewCard items={j?.overview} /></Section>
-        <Divider />
-        <Section title="Key Responsibilities"><BulletList items={j?.responsibilities} color="orange" /></Section>
-        <Divider />
-        <Section title="Required Skills">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Technical Skills</p>
-              <BulletList items={j?.technicalSkills} color="orange" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Professional Skills</p>
-              <BulletList items={j?.professionalSkills} color="orange" />
-            </div>
-          </div>
-        </Section>
-        <Divider />
-        <Section title="Eligibility Criteria">
-          <div className="bg-gray-50 rounded-xl px-5 py-4 flex flex-col gap-3">
-            {j?.eligibility?.map((e: any) => (
-              <div key={e.key} className="flex gap-4 text-sm items-start">
-                <span className="text-gray-400 min-w-[110px]">{e.key}</span>
-                <span className="font-semibold text-gray-800">{e.value}</span>
-              </div>
+    <div className="stack">
+      {!preview && <Link href="/">← All openings</Link>}
+      <div className="reading">
+        <article className="box stack">
+          <div className="row">
+            {d.categories.map((c, i) => (
+              <span className="chip" key={i}>
+                {c.label}
+              </span>
             ))}
           </div>
-        </Section>
-        <Divider />
-        <Section title="Benefits"><BulletList items={j?.benefits} color="orange" /></Section>
-        <Divider />
-        <Section title="Career Growth Paths">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {j?.careerGrowth?.map((g: string) => (
-              <div key={g} className="bg-green-50 border-l-4 border-green-600 rounded-lg px-4 py-3 text-sm font-semibold text-green-800">{g}</div>
-            ))}
-          </div>
-        </Section>
-        <Divider />
-        <Section title="Interview Preparation Tips"><BulletList items={j?.preparationTips} color="orange" /></Section>
-        <Divider />
-        <Section title="About Company"><p className="text-sm text-gray-500 leading-relaxed">{j?.aboutCompany}</p></Section>
-        <Divider />
-        <Section title="Tags">
-          <div className="flex flex-wrap gap-2">
-            {j?.tags?.map((t: string) => (
-              <span key={t} className="text-xs px-4 py-1.5 rounded-full border border-gray-300 text-gray-500 bg-white cursor-pointer hover:bg-gray-50 transition-colors">{t}</span>
-            ))}
-          </div>
-        </Section>
-        <Divider />
-        <Section title="Apply Now">
-          <p className="text-sm text-gray-500 mb-3">Click the button below to apply directly. Make sure to read all eligibility criteria before applying.</p>
-          <a href={j?.applyLink} target="_blank" rel="noopener noreferrer"
-            className="block w-full bg-gray-900 hover:bg-gray-700 text-white text-center font-semibold text-base py-4 rounded-lg transition-colors no-underline">
-            Apply Now →
+          <h1>{d.title}</h1>
+          <small>
+            By {d.author} ·{" "}
+            {new Date(job.created_date).toLocaleDateString("en-IN", {
+              dateStyle: "long",
+            })}
+          </small>
+          {d.banner && (
+            <img
+              className="w-full rounded-xl max-h-80 object-contain"
+              alt=""
+              referrerPolicy="no-referrer"
+              src={d.banner}
+            />
+          )}
+          <p className="whitespace-pre-line">{d.description}</p>
+          {d.overview.length > 0 && (
+            <>
+              <h2>Job overview</h2>
+              <dl>
+                {d.overview.map((x, i) => (
+                  <div className="fact" key={i}>
+                    <dt>{x.label}</dt>
+                    <dd>{x.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+          {d.eligibility.length > 0 && (
+            <>
+              <h2>Who can apply?</h2>
+              {d.eligibility.map((x, i) => (
+                <p key={i}>
+                  <strong>{x.key}</strong> · {x.value}
+                </p>
+              ))}
+            </>
+          )}
+          {sections.map(
+            ([heading, items]) =>
+              items?.length > 0 && (
+                <section key={heading}>
+                  <h2>{heading}</h2>
+                  <ul className="list-disc pl-6">
+                    {items.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ul>
+                </section>
+              ),
+          )}
+          {d.aboutCompany && (
+            <>
+              <h2>About the company</h2>
+              <p>{d.aboutCompany}</p>
+            </>
+          )}
+          <h2>How to apply</h2>
+          <p className="whitespace-pre-line">
+            {d.instructions ||
+              "Review the eligibility criteria and complete your application on the external listing."}
+          </p>
+          <a className="cta text-center" href="#application">
+            Application details
           </a>
-        </Section>
-
+        </article>
+        <aside className="stack">
+          <section id="application" className="box stack">
+            <h2>Application</h2>
+            {d.source && <p>Listed on {d.source}</p>}
+            {d.verifiedAt && (
+              <small>
+                Checked {new Date(d.verifiedAt).toLocaleDateString("en-IN")}
+              </small>
+            )}
+            <strong>
+              {d.deadline
+                ? "Apply by " + d.deadline + " IST"
+                : "Deadline not listed"}
+            </strong>
+            {target ? (
+              <a
+                href={target.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cta text-center"
+              >
+                Apply on {target.hostname} ↗
+              </a>
+            ) : (
+              <p>
+                Application link unavailable. Please check the employer’s
+                careers page.
+              </p>
+            )}
+            <small>
+              Check the employer’s details before sharing personal information.
+              Never pay to apply.
+            </small>
+            {!preview && (
+              <>
+                <div className="row">
+                  <button
+                    onClick={async () => {
+                      try {
+                        if (navigator.share)
+                          await navigator.share({
+                            title: d.title,
+                            url: location.href,
+                          });
+                        else {
+                          await navigator.clipboard.writeText(location.href);
+                          note("Link copied");
+                        }
+                      } catch {
+                        note("Share using your browser menu");
+                      }
+                    }}
+                  >
+                    Share
+                  </button>
+                  <button
+                    onClick={() =>
+                      window.open(
+                        "https://wa.me/?text=" +
+                          encodeURIComponent(d.title + " " + location.href),
+                        "_blank",
+                        "noopener,noreferrer",
+                      )
+                    }
+                  >
+                    WhatsApp
+                  </button>
+                </div>
+                {shared}
+              </>
+            )}
+          </section>
+          {!!related.length && (
+            <div className="box stack">
+              <h2>Similar openings</h2>
+              {related.map((j) => (
+                <Link
+                  className="text-primary"
+                  key={j.id}
+                  href={"/job-description/" + j.id}
+                >
+                  {j.title}
+                </Link>
+              ))}
+            </div>
+          )}
+        </aside>
       </div>
-      <FollowUs />
-    </Flex>
+    </div>
   );
 }

@@ -1,11 +1,13 @@
 import { apiFetch } from "@/lib/fetcher";
-import type {
-  CreateJobInput,
-  JobDetailDto,
-  JobListData,
-} from "@/features/jobs/types";
+import type { JobDetailDto, JobListData } from "@/features/jobs/types";
 
 export interface GetJobsParams {
+  location?: string;
+  company?: string;
+  batch?: string;
+  qualification?: string;
+  mode?: string;
+  exclude?: string;
   page?: number;
   limit?: number;
   search?: string;
@@ -15,10 +17,8 @@ export interface GetJobsParams {
 export const jobService = {
   async getJobs(params?: GetJobsParams): Promise<JobListData> {
     const query = new URLSearchParams();
-    if (params?.page) query.set("page", String(params.page));
-    if (params?.limit) query.set("limit", String(params.limit));
-    if (params?.search) query.set("search", params.search);
-    if (params?.type) query.set("type", params.type);
+    for (const [key, value] of Object.entries(params ?? {}))
+      if (value) query.set(key, String(value));
 
     const qs = query.toString();
     const res = await apiFetch<JobListData>(qs ? `/jobs?${qs}` : "/jobs");
@@ -29,13 +29,4 @@ export const jobService = {
     const res = await apiFetch<JobDetailDto>(`/jobs/${encodeURIComponent(id)}`);
     return res.data;
   },
-
-  async createJob(payload: CreateJobInput): Promise<JobDetailDto> {
-    const res = await apiFetch<JobDetailDto>("/jobs", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-    return res.data;
-  },
 };
-

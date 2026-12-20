@@ -29,6 +29,11 @@ const jobEligibilitySchema = new Schema(
 
 const jobDetailSubSchema = new Schema(
   {
+    source: String,
+    sourceUrl: String,
+    deadline: String,
+    verifiedAt: String,
+    instructions: String,
     title: { type: String, required: true, trim: true },
     banner: { type: String, default: "" },
     description: { type: String, required: true },
@@ -51,6 +56,7 @@ const jobDetailSubSchema = new Schema(
 
 const jobSchema = new Schema(
   {
+    status: {type:String, enum:["draft","published","archived"], default:"draft"},
     publicId: {
       type: String,
       required: true,
@@ -68,7 +74,7 @@ const jobSchema = new Schema(
     },
   },
   {
-    collection: "jobs",
+    collection: "Job",
     timestamps: true,
   },
 );

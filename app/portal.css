@@ -1,0 +1,195 @@
+.portal {
+  --gap: 14px;
+  --pad: 18px;
+  overflow-wrap: anywhere;
+}
+.portal .stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+.portal .stack[hidden] {
+  display: none;
+}
+.portal .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.portal .box,
+.portal .hero {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  padding: var(--pad);
+  border-radius: 20px;
+  min-width: 0;
+}
+.portal .hero {
+  background:
+    radial-gradient(circle at 92% -40%, #3a62ce, transparent 52%), #112751;
+  color: white;
+  padding: calc(var(--pad) * 1.25);
+}
+.portal h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  font-size: 1.75rem;
+}
+.portal h2 {
+  font-weight: 700;
+  line-height: 1.35;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+}
+.portal p,
+.portal li,
+.portal small {
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+.portal .hero small {
+  color: #c4dbff;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.portal .fields,
+.portal .cards,
+.portal .reading {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.portal .cards {
+  align-items: stretch;
+}
+.portal .cards article > .row:last-child {
+  margin-top: auto;
+}
+.portal input:not([type="checkbox"]),
+.portal textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  font-weight: 400;
+  min-width: 0;
+}
+.portal textarea {
+  min-height: 105px;
+}
+.portal label,
+.portal summary {
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+.portal button,
+.portal .chip,
+.portal .cta,
+.portal .stamp {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.portal button,
+.portal summary {
+  cursor: pointer;
+}
+.portal button:disabled {
+  opacity: 0.5;
+}
+.portal .cta {
+  background: var(--color-primary);
+  color: white;
+  border-color: transparent;
+  padding: 11px 16px;
+}
+.portal .cta:hover {
+  background: var(--color-primary-hover);
+}
+.portal .stamp {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  font-weight: 800;
+}
+.portal .chip {
+  font-size: 0.82rem;
+  border-radius: 24px;
+  padding: 5px 12px;
+}
+.portal a:not(.cta):hover {
+  text-decoration: underline;
+}
+.portal .fact {
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+.portal .fact:nth-child(odd) {
+  background: var(--color-surface);
+}
+.portal dt {
+  font-weight: 600;
+}
+@media (min-width: 640px) {
+  .portal {
+    --gap: 18px;
+    --pad: 22px;
+  }
+  .portal .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portal h1 {
+    font-size: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .portal {
+    --gap: 20px;
+    --pad: 26px;
+  }
+  .portal .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portal .fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .portal .hero > .fields {
+    grid-template-columns: 2fr 1fr auto;
+  }
+  .portal .reading {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .portal h1 {
+    font-size: 2.35rem;
+  }
+}
+@media (min-width: 1440px) {
+  .portal {
+    --gap: 22px;
+    --pad: 30px;
+  }
+  .portal h1 {
+    font-size: 2.6rem;
+  }
+}
+@media (min-width: 1920px) {
+  .portal {
+    --gap: 24px;
+    --pad: 32px;
+  }
+  .portal h1 {
+    font-size: 2.8rem;
+  }
+}

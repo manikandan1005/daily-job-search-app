@@ -7,14 +7,16 @@ import type { JobDetailDto } from "@/features/jobs/types";
 
 export default function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = React.use(params);
+  return <Opening key={id} id={id} />;
+}
+
+function Opening({ id }: { id: string }) {
   const [job, setJob] = useState<JobDetailDto | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError(null);
 
     jobService
       .getJobById(id)
