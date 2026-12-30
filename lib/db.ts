@@ -48,7 +48,7 @@ export async function connectDB(): Promise<typeof mongoose> {
     bufferCommands: false,
     autoIndex: env.NODE_ENV !== "production",
     maxPoolSize: env.MONGODB_MAX_POOL_SIZE,
-    serverSelectionTimeoutMS: 5_000,
+    serverSelectionTimeoutMS: env.NODE_ENV === "development" ? 20_000 : 5_000,
     socketTimeoutMS: 20_000,
     retryWrites: true,
     w: "majority",
